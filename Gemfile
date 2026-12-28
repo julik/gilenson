@@ -1,4 +1,13 @@
-source 'https://rubygems.org'
+# frozen_string_literal: true
 
-# Specify your gem's dependencies in gilenson.gemspec
+source "https://rubygems.org"
+
 gemspec
+
+gem "minitest", "~> 5.0"
+gem "rake"
+gem "standard"
+
+# Для тестов на совместимость с генераторами разметки
+gem "kramdown"
+gem "RedCloth", "~> 4.4"
