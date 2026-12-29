@@ -4,7 +4,7 @@ require "test_helper"
 
 class DocumentTest < Minitest::Test
   def setup
-    @gilenson = Gilenson.new
+    @gilenson = Gilenson.new(entities: true)
   end
 
   def test_data_attributes_are_left_alone # https://github.com/julik/gilenson/issues/8
@@ -56,7 +56,7 @@ class DocumentTest < Minitest::Test
   end
 
   def test_no_markup_where_it_can_not_go
-    assert_equal '<img alt="что-то &#174; БСЭ(энциклопедия)">', @gilenson.process('<img alt="что-то (r) БСЭ(энциклопедия)">')
+    assert_equal '<img alt="что-то &#174; БСЭ&#8201;(энциклопедия)">', @gilenson.process('<img alt="что-то (r) БСЭ(энциклопедия)">')
     assert_equal "<option>что-то</option>", @gilenson.process("<option>что-то</option>")
     assert_equal "<nobr>что-то</nobr>", @gilenson.process("<nobr>что-то</nobr>")
   end
@@ -65,8 +65,8 @@ class DocumentTest < Minitest::Test
     assert_equal "&eacute; &#x41F; \u{F0001} \u{10FFFD}", @gilenson.process("&eacute; &#x41F; \u{F0001} \u{10FFFD}")
   end
 
-  def test_raw_output_keeps_markup_escaped
-    assert_equal "&#60;script&#62; &#38;\u00A0«я»", @gilenson.process("&lt;script&gt; &amp;&nbsp;&laquo;я&raquo;", raw_output: true)
+  def test_utf8_output_keeps_markup_escaped
+    assert_equal "&#60;script&#62; &#38;\u00A0«я»", @gilenson.process("&lt;script&gt; &amp;&nbsp;&laquo;я&raquo;", entities: false)
   end
 
   def test_second_pass_changes_nothing

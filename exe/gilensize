@@ -8,7 +8,7 @@ options = {}
 OptionParser.new do |parser|
   parser.banner = "Usage: gilensize [options] [file ...] > output.html"
   parser.version = Gilenson::VERSION
-  parser.on("--raw", "Output UTF-8 characters instead of entities") { options[:raw_output] = true }
+  parser.on("--entities", "Output entities instead of UTF-8 characters") { options[:entities] = true }
   parser.on("--plain", "Treat input as plain text and escape all markup") { options[:html] = false }
 end.parse!
 

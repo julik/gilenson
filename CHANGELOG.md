@@ -6,6 +6,11 @@
 
 * Удален метод `String#gilensize`, Gilenson больше ничего не добавляет в `String`. Вместо `text.gilensize(laquo: false)`
   пишите `Gilenson.new(laquo: false).process(text)`. Команда `gilensize` остается на месте
+* Глифы по умолчанию выводятся символами UTF-8, а не entities. Прежний вывод - `Gilenson.new(entities: true)` или
+  `gilensize --entities`
+* Удалены настройка `raw_output` и ключ `--raw`, вместо них есть `entities` и `--entities` с обратным смыслом
+* Пояснения к акронимам выводятся в `<abbr>` и без entities. Там, где таги невозможны (например в `title`),
+  перед скобкой ставится тонкая шпация
 
 ## 2.0.0
 

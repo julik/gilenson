@@ -4,7 +4,7 @@ require "test_helper"
 
 class ConfigTest < Minitest::Test
   def setup
-    @gilenson = Gilenson.new
+    @gilenson = Gilenson.new(entities: true)
   end
 
   def test_settings_have_accessors
@@ -28,9 +28,9 @@ class ConfigTest < Minitest::Test
   end
 
   def test_options_of_a_call_are_not_retained
-    @gilenson.process("раз", dash: false, raw_output: true)
+    @gilenson.process("раз", dash: false, entities: false)
     assert @gilenson.dash
-    refute @gilenson.raw_output
+    assert @gilenson.entities
   end
 
   def test_apply_runs_a_single_filter
@@ -41,11 +41,11 @@ class ConfigTest < Minitest::Test
 
   def test_glyphs_belong_to_the_instance
     @gilenson.glyph[:nbsp] = "&nbsp;"
-    assert_equal "Вот&#160;так", Gilenson.new.process("Вот так")
+    assert_equal "Вот\u00A0так", Gilenson.new.process("Вот так")
   end
 
   def test_text_given_to_the_constructor
-    assert_equal "Вот&#160;так", Gilenson.new("Вот так").to_html
+    assert_equal "Вот\u00A0так", Gilenson.new("Вот так").to_html
     assert_equal "Вот так", Gilenson.new("Вот так", wordglue: false).to_html
   end
 end
