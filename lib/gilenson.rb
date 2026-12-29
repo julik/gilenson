@@ -16,7 +16,6 @@ class Gilenson
   require_relative "gilenson/quotes"
   require_relative "gilenson/typesetter"
   require_relative "gilenson/document"
-  require_relative "gilenson/string_formatting"
 
   # Первым аргументом можно передать текст для to_html, последним - хеш настроек
   def initialize(*args)
@@ -75,5 +74,3 @@ class Gilenson
     text.nil? ? "" : Document.new(config, filters).process(text)
   end
 end
-
-String.include(Gilenson::StringFormatting)
