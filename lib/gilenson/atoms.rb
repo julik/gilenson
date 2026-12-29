@@ -30,7 +30,7 @@ class Gilenson::Atoms
 
   def initialize(config)
     @glyph = config.glyph
-    @raw_output = config["raw_output"]
+    @entities = config["entities"]
     @copypaste = config["copypaste"]
     @sources = {}
     @chars = {}
@@ -80,14 +80,14 @@ class Gilenson::Atoms
   def entity(source)
     name = Gilenson::FORBIDDEN_NUMERIC_ENTITIES[source] || source[/\A&([a-z]\w*);\z/i, 1]&.to_sym
     return glyph(name) if name && @glyph.key?(name)
-    return raw(source) if @raw_output && Gilenson::GLYPHS.value?(source)
+    return raw(source) if !@entities && Gilenson::GLYPHS.value?(source)
 
     source
   end
 
   def glyph(name)
     value = @glyph.fetch(name)
-    @raw_output ? raw(value) : value
+    @entities ? value : raw(value)
   end
 
   def raw(value)

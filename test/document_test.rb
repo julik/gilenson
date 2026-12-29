@@ -4,7 +4,7 @@ require "test_helper"
 
 class DocumentTest < Minitest::Test
   def setup
-    @gilenson = Gilenson.new(raw_output: false)
+    @gilenson = Gilenson.new(entities: true)
   end
 
   def test_data_attributes_are_left_alone # https://github.com/julik/gilenson/issues/8
@@ -65,8 +65,8 @@ class DocumentTest < Minitest::Test
     assert_equal "&eacute; &#x41F; \u{F0001} \u{10FFFD}", @gilenson.process("&eacute; &#x41F; \u{F0001} \u{10FFFD}")
   end
 
-  def test_raw_output_keeps_markup_escaped
-    assert_equal "&#60;script&#62; &#38;\u00A0«я»", @gilenson.process("&lt;script&gt; &amp;&nbsp;&laquo;я&raquo;", raw_output: true)
+  def test_utf8_output_keeps_markup_escaped
+    assert_equal "&#60;script&#62; &#38;\u00A0«я»", @gilenson.process("&lt;script&gt; &amp;&nbsp;&laquo;я&raquo;", entities: false)
   end
 
   def test_second_pass_changes_nothing

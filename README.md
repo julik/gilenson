@@ -29,10 +29,10 @@ Gilenson.new(laquo: false).process('И вот они таки "приехали"
 
 На выходе - обычные символы UTF-8, поэтому неразрывные пробелы глазами не видны. `&amp;`, `&lt;`, `&gt;`
 и `&quot;` остаются экранированными, а entities, которых нет в таблице глифов (например `&eacute;`), не меняются.
-Если нужны entities, отключите `raw_output`:
+Если нужны entities, включите `entities`:
 
 ```ruby
-Gilenson.new(raw_output: false).process('И вот они таки "приехали"')
+Gilenson.new(entities: true).process('И вот они таки "приехали"')
 # => "И&#160;вот они&#160;таки &#171;приехали&#187;"
 ```
 
@@ -41,7 +41,7 @@ Gilenson.new(raw_output: false).process('И вот они таки "приеха
 ```ruby
 formatter = Gilenson.new(dash: false)
 formatter.dashglue = false
-formatter.configure!(raw_output: false, quotes: false)
+formatter.configure!(entities: true, quotes: false)
 formatter.process(text)
 ```
 
@@ -70,7 +70,7 @@ formatter.glyph[:nob_close] = "</nobr>"
 ```
 gilensize текст.html > красивый_текст.html
 cat текст.txt | gilensize --plain
-gilensize --no-raw текст.html > текст_с_entities.html
+gilensize --entities текст.html > текст_с_entities.html
 ```
 
 ## Фильтры
@@ -92,14 +92,14 @@ gilensize --no-raw текст.html > текст_с_entities.html
 | `"dashglue"` | да | слова с дефисом не разрываются |
 | `"phones"` | да | телефоны, даты и диапазоны чисел |
 | `"spacing"` | да | перестановка пробелов и знаков препинания |
-| `"copypaste"` | нет | замена "специальных" юникодных символов на глифы из таблицы, при `raw_output: false` - на entities |
+| `"copypaste"` | нет | замена "специальных" юникодных символов на глифы из таблицы, при `entities: true` - на entities |
 
 ## Режимы
 
 | Настройка | По умолчанию | Что делает |
 |---|---|---|
 | `"html"` | да | при `false` вход считается простым текстом и таги экранируются |
-| `"raw_output"` | да | при `false` глифы выводятся как entities, а не как символы UTF-8 |
+| `"entities"` | нет | выводить глифы как entities, а не как символы UTF-8 |
 | `"skip_attr"` | нет | не трогать атрибуты `title` и `alt` |
 | `"skip_code"` | да | не трогать содержимое `<code>`, `<tt>`, `<pre>` и `<object>` |
 | `"enforce_ru_quotes"` | нет | только русские кавычки |

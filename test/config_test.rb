@@ -4,7 +4,7 @@ require "test_helper"
 
 class ConfigTest < Minitest::Test
   def setup
-    @gilenson = Gilenson.new(raw_output: false)
+    @gilenson = Gilenson.new(entities: true)
   end
 
   def test_settings_have_accessors
@@ -28,9 +28,9 @@ class ConfigTest < Minitest::Test
   end
 
   def test_options_of_a_call_are_not_retained
-    @gilenson.process("раз", dash: false, raw_output: true)
+    @gilenson.process("раз", dash: false, entities: false)
     assert @gilenson.dash
-    refute @gilenson.raw_output
+    assert @gilenson.entities
   end
 
   def test_apply_runs_a_single_filter
