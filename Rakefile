@@ -1,32 +1,13 @@
-# -*- encoding: utf-8 -*-
-# -*- ruby -*-
-$KCODE = 'u' if RUBY_VERSION < '1.9.0'
+# frozen_string_literal: true
 
-require 'rubygems'
-require 'jeweler'
-require './lib/gilenson'
+require "bundler/gem_tasks"
+require "rake/testtask"
+require "standard/rake"
 
-Jeweler::Tasks.new do |gem|
-  gem.version = Gilenson::VERSION
-  gem.name = "gilenson"
-  gem.summary = "Гиленсон - улучшайзер русской типографики"
-  gem.email = "me@julik.nl"
-  gem.homepage = "http://github.com/julik/gilenson"
-  gem.authors = ["Julik Tarkhanov"]
-  gem.license = 'MIT'
-  gem.executables = %w( gilensize )
-end
-
-Jeweler::RubygemsDotOrgTasks.new
-
-require 'rake/testtask'
-desc "Run all tests"
-Rake::TestTask.new("test") do |t|
+Rake::TestTask.new(:test) do |t|
   t.libs << "test"
-  t.pattern = 'test/**/test_*.rb'
-  t.verbose = true
+  t.libs << "lib"
+  t.test_files = FileList["test/**/*_test.rb"]
 end
 
-task :default => [ :test ]
-
-# vim: syntax=ruby
+task default: [:test, :standard]
