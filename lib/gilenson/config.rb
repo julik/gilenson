@@ -24,7 +24,7 @@ class Gilenson::Config
 
   MODES = {
     "html" => true,               # при false таги экранируются
-    "raw_output" => false,        # выводить UTF-8 вместо entities
+    "raw_output" => true,         # при false глифы выводятся как entities, а не как символы UTF-8
     "skip_attr" => false,         # не трогать title и alt
     "skip_code" => true,          # не трогать содержимое <code>, <tt>, <pre> и <object>
     "enforce_en_quotes" => false, # только английские кавычки

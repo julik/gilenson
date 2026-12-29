@@ -4,7 +4,7 @@ require "test_helper"
 
 class ConfigTest < Minitest::Test
   def setup
-    @gilenson = Gilenson.new
+    @gilenson = Gilenson.new(raw_output: false)
   end
 
   def test_settings_have_accessors
@@ -41,11 +41,11 @@ class ConfigTest < Minitest::Test
 
   def test_glyphs_belong_to_the_instance
     @gilenson.glyph[:nbsp] = "&nbsp;"
-    assert_equal "Вот&#160;так", Gilenson.new.process("Вот так")
+    assert_equal "Вот\u00A0так", Gilenson.new.process("Вот так")
   end
 
   def test_text_given_to_the_constructor
-    assert_equal "Вот&#160;так", Gilenson.new("Вот так").to_html
+    assert_equal "Вот\u00A0так", Gilenson.new("Вот так").to_html
     assert_equal "Вот так", Gilenson.new("Вот так", wordglue: false).to_html
   end
 end

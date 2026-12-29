@@ -4,7 +4,7 @@ require "test_helper"
 
 class GilensonTest < Minitest::Test
   def setup
-    @gilenson = Gilenson.new
+    @gilenson = Gilenson.new(raw_output: false)
   end
 
   def test_tag_lift
@@ -37,15 +37,7 @@ class GilensonTest < Minitest::Test
   end
 
   def test_acronyms_should_escape_entities
-    @gilenson.configure(raw_output: false)
     assert_equal '<abbr title="Знак &#60;">БВГ</abbr>', @gilenson.process("БВГ(Знак <)")
-  end
-
-  def test_acronyms_with_text_output
-    @gilenson.configure(raw_output: true)
-    thin_space = [8201].pack("U")
-    assert_equal "так утверждает БСЭ#{thin_space}(Большая советская энциклопедия)",
-      @gilenson.process("так утверждает БСЭ(Большая советская энциклопедия)")
   end
 
   def test_address
@@ -288,7 +280,7 @@ end
 
 class GilensonConfigurationTest < Minitest::Test
   def setup
-    @gilenson = Gilenson.new
+    @gilenson = Gilenson.new(raw_output: false)
   end
 
   def test_settings_as_tail_arguments
@@ -342,8 +334,11 @@ class GilensonConfigurationTest < Minitest::Test
     assert_equal "C++-API", @gilenson.process("C++-API")
   end
 
-  def test_raw_utf8_output
-    @gilenson.configure!(raw_output: true)
+  def test_raw_utf8_output_is_the_default
+    @gilenson = Gilenson.new
+    assert @gilenson.raw_output
+    assert_equal "<p>«раз» — &#38; &#60;b&#62; © и\u00A0два</p>", @gilenson.process('<p>"раз" -- &amp; &lt;b&gt; &copy; и два</p>')
+    assert_equal '<abbr title="Большая «советская»">БСЭ</abbr>', @gilenson.process('БСЭ(Большая "советская")')
     assert_equal "&#38442; Это просто «кавычки»",
       @gilenson.process('&#38442; Это просто "кавычки"')
   end

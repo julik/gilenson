@@ -4,7 +4,7 @@ require "test_helper"
 
 class TypesetterTest < Minitest::Test
   def setup
-    @gilenson = Gilenson.new
+    @gilenson = Gilenson.new(raw_output: false)
   end
 
   def test_arrows

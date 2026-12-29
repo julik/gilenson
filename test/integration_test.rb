@@ -8,7 +8,7 @@ class IntegrationTest < Minitest::Test
   SOURCE = 'И вот "они *пошли* туда", и шли шли шли'
 
   def setup
-    @gilenson = Gilenson.new
+    @gilenson = Gilenson.new(raw_output: false)
   end
 
   def test_kramdown

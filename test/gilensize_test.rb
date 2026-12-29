@@ -6,8 +6,10 @@ require "rbconfig"
 
 class GilensizeTest < Minitest::Test
   def test_reads_standard_input_as_a_whole
-    assert_equal "<p>&#171;раз\nдва&#187;</p>\n", gilensize("<p>\"раз\nдва\"</p>")
+    assert_equal "<p>«раз\nдва»</p>\n", gilensize("<p>\"раз\nдва\"</p>")
     assert_equal "«раз»\n", gilensize('"раз"', "--raw")
+    assert_equal "«раз»\n", gilensize('"раз"')
+    assert_equal "&#171;раз&#187;\n", gilensize('"раз"', "--no-raw")
     assert_equal "&#60;b&#62;\n", gilensize("<b>", "--plain")
   end
 

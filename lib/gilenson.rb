@@ -2,7 +2,7 @@
 
 # Обработчик типографских символов в HTML согласно общепринятым правилам.
 #
-#   Gilenson.new.process('И вот они таки "приехали"') #=> "И&#160;вот они&#160;таки &#171;приехали&#187;"
+#   Gilenson.new.process('И вот они таки "приехали"') #=> "И вот они таки «приехали»", пробелы неразрывные
 class Gilenson
   # Выбрасывается если форматтеру задается неизвестная настройка
   class UnknownSetting < ArgumentError
@@ -60,7 +60,7 @@ class Gilenson
   end
 
   # Применяет к тексту один фильтр, независимо от того, включен ли он в настройках
-  #   formatter.apply(:wordglue, "Вот так") #=> "Вот&#160;так"
+  #   formatter.apply(:wordglue, "Вот так") #=> "Вот\u00A0так"
   def apply(filter, text)
     filter = filter.to_s
     raise UnknownSetting, "Unknown filter: #{filter}" unless Config::FILTERS.key?(filter)

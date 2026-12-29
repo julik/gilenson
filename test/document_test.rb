@@ -4,7 +4,7 @@ require "test_helper"
 
 class DocumentTest < Minitest::Test
   def setup
-    @gilenson = Gilenson.new
+    @gilenson = Gilenson.new(raw_output: false)
   end
 
   def test_data_attributes_are_left_alone # https://github.com/julik/gilenson/issues/8
@@ -56,7 +56,7 @@ class DocumentTest < Minitest::Test
   end
 
   def test_no_markup_where_it_can_not_go
-    assert_equal '<img alt="что-то &#174; БСЭ(энциклопедия)">', @gilenson.process('<img alt="что-то (r) БСЭ(энциклопедия)">')
+    assert_equal '<img alt="что-то &#174; БСЭ&#8201;(энциклопедия)">', @gilenson.process('<img alt="что-то (r) БСЭ(энциклопедия)">')
     assert_equal "<option>что-то</option>", @gilenson.process("<option>что-то</option>")
     assert_equal "<nobr>что-то</nobr>", @gilenson.process("<nobr>что-то</nobr>")
   end

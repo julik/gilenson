@@ -324,9 +324,7 @@ class Gilenson::Typesetter
   end
 
   def explain_acronym(acronym, bracket, closing)
-    if @config["raw_output"]
-      @paragraph.insert_after(acronym, :thinsp)
-    elsif acronym.run.markup
+    if acronym.run.markup
       @paragraph.insert_before(acronym, :abbr_open)
       explanation = bracket.next
       until explanation == closing
@@ -341,6 +339,8 @@ class Gilenson::Typesetter
       @paragraph.insert_before(acronym, :abbr_middle)
       @paragraph.delete(bracket)
       closing.become(:abbr_close)
+    else
+      @paragraph.insert_after(acronym, :thinsp)
     end
   end
 
