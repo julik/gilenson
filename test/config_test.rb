@@ -24,7 +24,7 @@ class ConfigTest < Minitest::Test
   end
 
   def test_all_can_be_combined_with_other_settings
-    assert_equal "что-то &#8212; вот", "что-то -- вот".gilensize(all: false, emdash: true)
+    assert_equal "что-то &#8212; вот", @gilenson.process("что-то -- вот", all: false, emdash: true)
   end
 
   def test_options_of_a_call_are_not_retained

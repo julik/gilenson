@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.0
+
+Что сломается:
+
+* Удален метод `String#gilensize`, Gilenson больше ничего не добавляет в `String`. Вместо `text.gilensize(laquo: false)`
+  пишите `Gilenson.new(laquo: false).process(text)`. Команда `gilensize` остается на месте
+
 ## 2.0.0
 
 Разметку теперь разбирает HTML5-парсер Nokogiri, а текст - парсер с состоянием вместо регулярных выражений.

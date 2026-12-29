@@ -19,17 +19,15 @@ gem "gilenson"
 
 ## Использование
 
-Через метод `gilensize` у любой строки:
-
 ```ruby
-'И вот они таки "приехали"'.gilensize
+Gilenson.new.process('И вот они таки "приехали"')
 # => "И&#160;вот они&#160;таки &#171;приехали&#187;"
 
-'И вот они таки "приехали"'.gilensize(laquo: false)
+Gilenson.new(laquo: false).process('И вот они таки "приехали"')
 # => "И&#160;вот они&#160;таки \"приехали\""
 ```
 
-Или через форматтер, который помнит настройки:
+Форматтер помнит свои настройки, и их можно менять:
 
 ```ruby
 formatter = Gilenson.new(dash: false)
@@ -107,7 +105,8 @@ Gilenson не чистит HTML от опасных тагов и не заме�
 меняет, так что "умные" кавычки в генераторе лучше отключить:
 
 ```ruby
-Kramdown::Document.new(text, smart_quotes: "quot,quot,quot,quot").to_html.gilensize
+html = Kramdown::Document.new(text, smart_quotes: "quot,quot,quot,quot").to_html
+Gilenson.new.process(html)
 ```
 
 ## Разработка

@@ -8,37 +8,37 @@ class GilensonTest < Minitest::Test
   end
 
   def test_tag_lift
-    assert_equal 'Вот&#160;такие<tag some="foo&#62;">  <tagmore></tagmore> дела</tag>', "Вот такие<tag some='foo>' />  <tagmore></tagmore> дела".gilensize
+    assert_equal 'Вот&#160;такие<tag some="foo&#62;">  <tagmore></tagmore> дела</tag>', @gilenson.process("Вот такие<tag some='foo>' />  <tagmore></tagmore> дела")
   end
 
   def test_whole_paragraph
     assert_equal "<p>Теперь добираться до&#160;офиса стало удобнее. " \
       'Для&#160;этого мы&#160;разместили в&#160;разделе <a href="#">«Контакт»</a> окно вебкамеры. <br>' \
       "Удачной дороги! </p>",
-      "<p>Теперь добираться до офиса стало удобнее. " \
+      @gilenson.process("<p>Теперь добираться до офиса стало удобнее. " \
       'Для этого мы разместили в разделе <a href="#">«Контакт»</a> окно вебкамеры. <br>' \
-      "Удачной дороги! </p>".gilensize
+      "Удачной дороги! </p>")
   end
 
   def test_phones
-    assert_equal '<span class="nobr">3&#8211;12&#8211;30</span>', "3-12-30".gilensize
-    assert_equal '<span class="nobr">12&#8211;34&#8211;56</span>', "12-34-56".gilensize
-    assert_equal '<span class="nobr">88&#8211;25&#8211;04</span>', "88-25-04".gilensize
-    assert_equal '+7 <span class="nobr">(99284)&#160;65&#8211;818</span>', "+7 (99284) 65-818".gilensize
-    assert_equal '<span class="nobr">725&#8211;01&#8211;10</span>', "725-01-10".gilensize
+    assert_equal '<span class="nobr">3&#8211;12&#8211;30</span>', @gilenson.process("3-12-30")
+    assert_equal '<span class="nobr">12&#8211;34&#8211;56</span>', @gilenson.process("12-34-56")
+    assert_equal '<span class="nobr">88&#8211;25&#8211;04</span>', @gilenson.process("88-25-04")
+    assert_equal '+7 <span class="nobr">(99284)&#160;65&#8211;818</span>', @gilenson.process("+7 (99284) 65-818")
+    assert_equal '<span class="nobr">725&#8211;01&#8211;10</span>', @gilenson.process("725-01-10")
   end
 
   def test_acronyms_with_html_output
-    assert_equal '<abbr title="Большая советская энциклопедия">БСЭ</abbr>', "БСЭ(Большая советская энциклопедия)".gilensize
+    assert_equal '<abbr title="Большая советская энциклопедия">БСЭ</abbr>', @gilenson.process("БСЭ(Большая советская энциклопедия)")
     assert_equal '<abbr title="Advanced Micro Devices">AMD</abbr>',
-      "AMD(Advanced Micro Devices)".gilensize
+      @gilenson.process("AMD(Advanced Micro Devices)")
     assert_equal '<abbr title="Расширяемый язык разметки">XML</abbr>',
-      "XML(Расширяемый язык разметки)".gilensize
+      @gilenson.process("XML(Расширяемый язык разметки)")
   end
 
   def test_acronyms_should_escape_entities
     @gilenson.configure(raw_output: false)
-    assert_equal '<abbr title="Знак &#60;">БВГ</abbr>', "БВГ(Знак <)".gilensize
+    assert_equal '<abbr title="Знак &#60;">БВГ</abbr>', @gilenson.process("БВГ(Знак <)")
   end
 
   def test_acronyms_with_text_output
@@ -49,16 +49,16 @@ class GilensonTest < Minitest::Test
   end
 
   def test_address
-    assert_equal "табл.&#160;2, рис.&#160;2.10", "табл. 2, рис. 2.10".gilensize
-    assert_equal "офис&#160;415, оф.340, д.5, ул.&#160;Народной Воли, пл. Малышева", "офис 415, оф.340, д.5, ул. Народной Воли, пл. Малышева".gilensize
+    assert_equal "табл.&#160;2, рис.&#160;2.10", @gilenson.process("табл. 2, рис. 2.10")
+    assert_equal "офис&#160;415, оф.340, д.5, ул.&#160;Народной Воли, пл. Малышева", @gilenson.process("офис 415, оф.340, д.5, ул. Народной Воли, пл. Малышева")
   end
 
   def test_html_entities_replace
-    assert_equal "&#34; &#38; &#39; &#62; &#60; &#160; &#167; &#169; &#171; &#174; &#176; &#177; &#183; &#187; &#8211; &#8212; &#8216; &#8217; &#8220; &#8221; &#8222; &#8226; &#8230; &#8482; &#8722;", "&quot; &amp; &apos; &gt; &lt; &nbsp; &sect; &copy; &laquo; &reg; &deg; &plusmn; &middot; &raquo; &ndash; &mdash; &lsquo; &rsquo; &ldquo; &rdquo; &bdquo; &bull; &hellip; &trade; &minus;".gilensize
+    assert_equal "&#34; &#38; &#39; &#62; &#60; &#160; &#167; &#169; &#171; &#174; &#176; &#177; &#183; &#187; &#8211; &#8212; &#8216; &#8217; &#8220; &#8221; &#8222; &#8226; &#8230; &#8482; &#8722;", @gilenson.process("&quot; &amp; &apos; &gt; &lt; &nbsp; &sect; &copy; &laquo; &reg; &deg; &plusmn; &middot; &raquo; &ndash; &mdash; &lsquo; &rsquo; &ldquo; &rdquo; &bdquo; &bull; &hellip; &trade; &minus;")
   end
 
   def test_non_displayable_entities_replace1 # not_correct_number
-    assert_equal "&#8222; &#8230; &#39; &#8220; &#8221; &#8226; &#8211; &#8212; &#8482;", "&#132; &#133; &#146; &#147; &#148; &#149; &#150; &#151; &#153;".gilensize
+    assert_equal "&#8222; &#8230; &#39; &#8220; &#8221; &#8226; &#8211; &#8212; &#8482;", @gilenson.process("&#132; &#133; &#146; &#147; &#148; &#149; &#150; &#151; &#153;")
   end
 
   def test_non_displayable_entities_replace2 # copy&paste
@@ -75,61 +75,61 @@ class GilensonTest < Minitest::Test
   end
 
   def test_specials
-    assert_equal "&#169;Кукуц", "(c)Кукуц".gilensize
-    assert_equal "&#169; 2002, &#169; 2003, &#169; 2004, &#169; 2005 &#8212; тоже без&#160;пробелов: &#169;2002, &#169;Кукуц. однако: варианты (а) и&#160;(с)", "(с) 2002, (С) 2003, (c) 2004, (C) 2005 -- тоже без пробелов: (с)2002, (c)Кукуц. однако: варианты (а) и (с)".gilensize
-    assert_equal "+5&#176;С, +17&#176;C, &#8211;275&#176;F", "+5^С, +17^C, -275^F".gilensize
-    assert_equal "об&#160;этом подробнее &#8212; читай &#167;25", "об этом подробнее -- читай (p)25".gilensize
-    assert_equal "один же&#160;минус &#8211; краткое тире", "один же минус - краткое тире".gilensize
-    assert_equal "Sharpdesign&#8482;, Microsoft<sup>&#174;</sup>", "Sharpdesign(tm), Microsoft(r)".gilensize
+    assert_equal "&#169;Кукуц", @gilenson.process("(c)Кукуц")
+    assert_equal "&#169; 2002, &#169; 2003, &#169; 2004, &#169; 2005 &#8212; тоже без&#160;пробелов: &#169;2002, &#169;Кукуц. однако: варианты (а) и&#160;(с)", @gilenson.process("(с) 2002, (С) 2003, (c) 2004, (C) 2005 -- тоже без пробелов: (с)2002, (c)Кукуц. однако: варианты (а) и (с)")
+    assert_equal "+5&#176;С, +17&#176;C, &#8211;275&#176;F", @gilenson.process("+5^С, +17^C, -275^F")
+    assert_equal "об&#160;этом подробнее &#8212; читай &#167;25", @gilenson.process("об этом подробнее -- читай (p)25")
+    assert_equal "один же&#160;минус &#8211; краткое тире", @gilenson.process("один же минус - краткое тире")
+    assert_equal "Sharpdesign&#8482;, Microsoft<sup>&#174;</sup>", @gilenson.process("Sharpdesign(tm), Microsoft(r)")
   end
 
   def test_breaking
-    assert_equal "скажи, мне, ведь не&#160;даром! Москва, клеймённая пожаром. Французу отдана", "скажи ,мне, ведь не даром !Москва, клеймённая пожаром .Французу отдана".gilensize
-    assert_equal "so&#160;be it, my&#160;liege. Tiny dwellers roam thru midnight! Hell raised, the&#160;Balrog is&#160;hiding in&#160;your backyard!", "so be it ,my liege .Tiny dwellers roam thru midnight !Hell raised, the Balrog is hiding in your backyard!".gilensize
-    assert_equal 'при&#160;установке командой строки в&#160;?page=help <span class="nobr">бла-бла-бла-бла</span>', "при установке командой строки в ?page=help бла-бла-бла-бла".gilensize
-    assert_equal 'как&#160;интересно будет переноситься со&#160;строки на&#160;строку <span class="nobr">что-то</span> разделённое дефисом, ведь дефис тот&#160;тоже ведь из&#160;наших. <span class="nobr">Какие-то</span> браузеры думают, что&#160;следует переносить и&#160;его&#8230;', "как интересно будет переноситься со строки на строку что-то разделённое дефисом, ведь дефис тот тоже ведь из наших. Какие-то браузеры думают, что следует переносить и его...".gilensize
+    assert_equal "скажи, мне, ведь не&#160;даром! Москва, клеймённая пожаром. Французу отдана", @gilenson.process("скажи ,мне, ведь не даром !Москва, клеймённая пожаром .Французу отдана")
+    assert_equal "so&#160;be it, my&#160;liege. Tiny dwellers roam thru midnight! Hell raised, the&#160;Balrog is&#160;hiding in&#160;your backyard!", @gilenson.process("so be it ,my liege .Tiny dwellers roam thru midnight !Hell raised, the Balrog is hiding in your backyard!")
+    assert_equal 'при&#160;установке командой строки в&#160;?page=help <span class="nobr">бла-бла-бла-бла</span>', @gilenson.process("при установке командой строки в ?page=help бла-бла-бла-бла")
+    assert_equal 'как&#160;интересно будет переноситься со&#160;строки на&#160;строку <span class="nobr">что-то</span> разделённое дефисом, ведь дефис тот&#160;тоже ведь из&#160;наших. <span class="nobr">Какие-то</span> браузеры думают, что&#160;следует переносить и&#160;его&#8230;', @gilenson.process("как интересно будет переноситься со строки на строку что-то разделённое дефисом, ведь дефис тот тоже ведь из наших. Какие-то браузеры думают, что следует переносить и его...")
   end
 
   def test_forced_quotes
     assert_equal "кавычки &#171;расставлены&#187; &#8220;in a&#160;chaotic order&#8221;",
-      'кавычки "расставлены" "in a chaotic order"'.gilensize
+      @gilenson.process('кавычки "расставлены" "in a chaotic order"')
     assert_equal "кавычки &#8220;расставлены&#8221; &#8220;in a&#160;chaotic order&#8221;",
-      'кавычки "расставлены" "in a chaotic order"'.gilensize(enforce_en_quotes: true)
+      @gilenson.process('кавычки "расставлены" "in a chaotic order"', enforce_en_quotes: true)
     assert_equal "кавычки &#171;расставлены&#187; &#171;in a&#160;chaotic order&#187;",
-      'кавычки "расставлены" "in a chaotic order"'.gilensize(enforce_ru_quotes: true)
+      @gilenson.process('кавычки "расставлены" "in a chaotic order"', enforce_ru_quotes: true)
   end
 
   def test_quotes
-    assert_equal "english &#8220;quotes&#8221; should be&#160;quite like this", 'english "quotes" should be quite like this'.gilensize
-    assert_equal "русские же&#160;&#171;оформляются&#187; подобным образом", 'русские же "оформляются" подобным образом'.gilensize
-    assert_equal "кавычки &#171;расставлены&#187; &#8220;in a&#160;chaotic order&#8221;", 'кавычки "расставлены" "in a chaotic order"'.gilensize
-    assert_equal "диагональ моего монитора &#8212; 17&#8243;, а&#160;размер пениса &#8212; 1,5&#8243;", 'диагональ моего монитора -- 17", а размер пениса -- 1,5"'.gilensize
-    assert_equal "в&#160;толщину, &#171;вложенные &#8220;quotes&#8221; вот&#160;так&#187;, &#8220;or it&#160;&#171;будет вложено&#187; elsewhere&#8221;", 'в толщину, "вложенные "quotes" вот так", "or it "будет вложено" elsewhere"'.gilensize
-    assert_equal "&#8220;complicated &#171;кавычки&#187;, &#171;странные &#8220;includements&#8221; кавычек&#187;", '"complicated "кавычки", "странные "includements" кавычек"'.gilensize
-    assert_equal "&#8220;double &#8220;quotes&#8221;", '"double "quotes"'.gilensize
-    assert_equal "&#171;дважды вложенные &#171;кавычки&#187;", '"дважды вложенные "кавычки"'.gilensize
-    assert_equal "&#171;01/02/03&#187;, дискеты в&#160;5.25&#8243;", '"01/02/03", дискеты в 5.25"'.gilensize
-    assert_equal "после троеточия правая кавычка &#8212; &#171;Вот&#8230;&#187;", 'после троеточия правая кавычка -- "Вот..."'.gilensize
-    assert_equal "setlocale(LC_ALL, &#8220;ru_RU.UTF8&#8221;);", 'setlocale(LC_ALL, "ru_RU.UTF8");'.gilensize
-    assert_equal "&#8220;read, write, delete&#8221; с&#160;флагом &#8220;only_mine&#8221;", '"read, write, delete" с флагом "only_mine"'.gilensize
-    assert_equal "&#171;Двоеточие:&#187;, &#171;такую умную тему должен писать чувак умеющий скрипты скриптить.&#187;", '"Двоеточие:", "такую умную тему должен писать чувак умеющий скрипты скриптить."'.gilensize
-    assert_equal "(&#171;Вики != HTML&#187; &#8212; &#171;Вики != HTML&#187; &#8212; (&#171;всякая чушь&#187;))", '("Вики != HTML" -- "Вики != HTML" -- ("всякая чушь"))'.gilensize
-    assert_equal "&#171;фигня123&#187;, &#8220;fignya123&#8221;", '"фигня123", "fignya123"'.gilensize
-    assert_equal '&#171;несбалансированные &#171;кавычки&#187;&#187;" (три в&#160;конце) &#8212; связано с&#160;синтаксисом ваки', '"несбалансированные "кавычки""" (три в конце) -- связано с синтаксисом ваки'.gilensize
-    assert_equal "&#171;разноязыкие quotes&#187;", '"разноязыкие quotes"'.gilensize
-    assert_equal "&#171;multilanguage кавычки&#187;", '"multilanguage кавычки"'.gilensize
+    assert_equal "english &#8220;quotes&#8221; should be&#160;quite like this", @gilenson.process('english "quotes" should be quite like this')
+    assert_equal "русские же&#160;&#171;оформляются&#187; подобным образом", @gilenson.process('русские же "оформляются" подобным образом')
+    assert_equal "кавычки &#171;расставлены&#187; &#8220;in a&#160;chaotic order&#8221;", @gilenson.process('кавычки "расставлены" "in a chaotic order"')
+    assert_equal "диагональ моего монитора &#8212; 17&#8243;, а&#160;размер пениса &#8212; 1,5&#8243;", @gilenson.process('диагональ моего монитора -- 17", а размер пениса -- 1,5"')
+    assert_equal "в&#160;толщину, &#171;вложенные &#8220;quotes&#8221; вот&#160;так&#187;, &#8220;or it&#160;&#171;будет вложено&#187; elsewhere&#8221;", @gilenson.process('в толщину, "вложенные "quotes" вот так", "or it "будет вложено" elsewhere"')
+    assert_equal "&#8220;complicated &#171;кавычки&#187;, &#171;странные &#8220;includements&#8221; кавычек&#187;", @gilenson.process('"complicated "кавычки", "странные "includements" кавычек"')
+    assert_equal "&#8220;double &#8220;quotes&#8221;", @gilenson.process('"double "quotes"')
+    assert_equal "&#171;дважды вложенные &#171;кавычки&#187;", @gilenson.process('"дважды вложенные "кавычки"')
+    assert_equal "&#171;01/02/03&#187;, дискеты в&#160;5.25&#8243;", @gilenson.process('"01/02/03", дискеты в 5.25"')
+    assert_equal "после троеточия правая кавычка &#8212; &#171;Вот&#8230;&#187;", @gilenson.process('после троеточия правая кавычка -- "Вот..."')
+    assert_equal "setlocale(LC_ALL, &#8220;ru_RU.UTF8&#8221;);", @gilenson.process('setlocale(LC_ALL, "ru_RU.UTF8");')
+    assert_equal "&#8220;read, write, delete&#8221; с&#160;флагом &#8220;only_mine&#8221;", @gilenson.process('"read, write, delete" с флагом "only_mine"')
+    assert_equal "&#171;Двоеточие:&#187;, &#171;такую умную тему должен писать чувак умеющий скрипты скриптить.&#187;", @gilenson.process('"Двоеточие:", "такую умную тему должен писать чувак умеющий скрипты скриптить."')
+    assert_equal "(&#171;Вики != HTML&#187; &#8212; &#171;Вики != HTML&#187; &#8212; (&#171;всякая чушь&#187;))", @gilenson.process('("Вики != HTML" -- "Вики != HTML" -- ("всякая чушь"))')
+    assert_equal "&#171;фигня123&#187;, &#8220;fignya123&#8221;", @gilenson.process('"фигня123", "fignya123"')
+    assert_equal '&#171;несбалансированные &#171;кавычки&#187;&#187;" (три в&#160;конце) &#8212; связано с&#160;синтаксисом ваки', @gilenson.process('"несбалансированные "кавычки""" (три в конце) -- связано с синтаксисом ваки')
+    assert_equal "&#171;разноязыкие quotes&#187;", @gilenson.process('"разноязыкие quotes"')
+    assert_equal "&#171;multilanguage кавычки&#187;", @gilenson.process('"multilanguage кавычки"')
   end
 
   def test_additional_quote_cases
     assert_equal "&#171;И это&#160;называется языком?&#187;, &#8212; таков был&#160;его вопрос",
-      ' "И это называется языком?", -- таков был его вопрос '.gilensize
+      @gilenson.process(' "И это называется языком?", -- таков был его вопрос ')
 
     assert_equal "&#171;Он &#8212; сволочь!&#187;, сказал&#160;я",
-      ' "Он -- сволочь!", сказал я '.gilensize
+      @gilenson.process(' "Он -- сволочь!", сказал я ')
   end
 
   def test_initials
-    assert_equal "Это&#160;нам сказал П.И.&#8201;Петров", "Это нам сказал П. И. Петров".gilensize
+    assert_equal "Это&#160;нам сказал П.И.&#8201;Петров", @gilenson.process("Это нам сказал П. И. Петров")
 
     assert_equal "А&#160;Ефимов&#8230;",
       @gilenson.process("А Ефимов...")
@@ -151,29 +151,29 @@ class GilensonTest < Minitest::Test
   end
 
   def test_nbsp_last_letters
-    assert_equal "сказал&#160;я", "сказал я".gilensize
-    assert_equal "сказал&#160;я!", "сказал я!".gilensize
-    assert_equal "сказал&#160;я?", "сказал я?".gilensize
-    assert_equal "сказал&#160;я&#8230;", "сказал я...".gilensize
-    assert_equal "сказал&#160;он&#8230;", "сказал он...".gilensize
-    assert_equal "сказали&#160;мы?..", "сказали мы?..".gilensize
-    assert_equal "сказали&#160;мы?!", "сказали мы?!".gilensize
-    assert_equal "сказали мы?!!!", "сказали мы?!!!".gilensize
-    assert_equal "сказали нам", "сказали нам".gilensize
-    assert_equal "(сказали&#160;им)", "(сказали им)".gilensize
-    assert_equal "Справка&#160;09", "Справка 09".gilensize
+    assert_equal "сказал&#160;я", @gilenson.process("сказал я")
+    assert_equal "сказал&#160;я!", @gilenson.process("сказал я!")
+    assert_equal "сказал&#160;я?", @gilenson.process("сказал я?")
+    assert_equal "сказал&#160;я&#8230;", @gilenson.process("сказал я...")
+    assert_equal "сказал&#160;он&#8230;", @gilenson.process("сказал он...")
+    assert_equal "сказали&#160;мы?..", @gilenson.process("сказали мы?..")
+    assert_equal "сказали&#160;мы?!", @gilenson.process("сказали мы?!")
+    assert_equal "сказали мы?!!!", @gilenson.process("сказали мы?!!!")
+    assert_equal "сказали нам", @gilenson.process("сказали нам")
+    assert_equal "(сказали&#160;им)", @gilenson.process("(сказали им)")
+    assert_equal "Справка&#160;09", @gilenson.process("Справка 09")
   end
 
   def test_wordglue_combined_with_glyphs # http://pixel-apes.com/typografica/trako/12
-    assert_equal "&#171;Справка&#160;09&#187;", '"Справка 09"'.gilensize(wordglue: true)
+    assert_equal "&#171;Справка&#160;09&#187;", @gilenson.process('"Справка 09"', wordglue: true)
   end
 
   def test_marker_bypass
     assert_equal "<p><span class=\"nobr\">МИЭЛЬ-Недвижимость</span></p>",
-      "<p>МИЭЛЬ-Недвижимость</p>".gilensize,
+      @gilenson.process("<p>МИЭЛЬ-Недвижимость</p>"),
       "Секция nobr должна быть проставлена"
     assert_equal "<p><span class=\"nobr\">МИЭЛЬ-Недвижимость</span></p>",
-      "<p><span class=\"nobr\">МИЭЛЬ-Недвижимость</span></p>".gilensize,
+      @gilenson.process("<p><span class=\"nobr\">МИЭЛЬ-Недвижимость</span></p>"),
       "Секция nobr должна быть проставлена единожды"
   end
 
@@ -330,16 +330,16 @@ class GilensonConfigurationTest < Minitest::Test
     assert_raises(Gilenson::UnknownSetting) { @gilenson.configure!(bararara: true) }
   end
 
-  def test_raise_on_unknown_setting_via_gilensize
-    assert_raises(Gilenson::UnknownSetting) { "s".gilensize(bararara: true) }
+  def test_raise_on_unknown_setting_passed_to_process
+    assert_raises(Gilenson::UnknownSetting) { @gilenson.process("s", bararara: true) }
   end
 
   def test_backslash_does_not_suppress_quote # http://pixel-apes.com/typografica/trako/13, но с латинскими кавычками
-    assert_equal "&#8220;c:\\www\\sites\\&#8221;", '"c:\www\sites\"'.gilensize
+    assert_equal "&#8220;c:\\www\\sites\\&#8221;", @gilenson.process('"c:\www\sites\"')
   end
 
   def test_cpp
-    assert_equal "C++-API", "C++-API".gilensize
+    assert_equal "C++-API", @gilenson.process("C++-API")
   end
 
   def test_raw_utf8_output
